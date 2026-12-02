@@ -1,203 +1,48 @@
-// STELLA.exe — interactive portfolio features. Edit the project data below to swap copy and assets.
+// Stella's 2004 cyber portal — folders, draggable scrapbook, games and tiny synthesized tunes.
 const projectData = {
-  dancer: {title:'The Little Dancer', category:'2D CHARACTER ANIMATION', description:'A full-body character movement loop, bringing a tiny personality to life one frame at a time.', tags:['2D Motion','Character Design','Loop'], video:'assets/video1.mp4', placeholder:'THE LITTLE DANCER'},
-  blink: {title:'Blink Test', category:'MOTION GRAPHICS', description:'An articulated character study with joint movement and a blink that gives this little face a life of its own.', tags:['2D Motion','Animation','Character Study'], video:'assets/video2.mp4', placeholder:'BLINK TEST'},
-  aesthetic: {title:'The Aesthetic Cut', category:'WEB DESIGN & INTERACTIVE CONCEPT', description:'A mood-based movie and series discovery platform. Every screen is a doorway to curated Spotify playlists and Pinterest moodboards.', tags:['UI/UX','Curated Media','Interactive Web'], images:['assets/aesthetic-cut-1.jpg','assets/aesthetic-cut-2.jpg','assets/aesthetic-cut-3.jpg'], placeholder:'THE AESTHETIC CUT'},
-  antidesign: {title:'Personal Brand Anti-Design Portfolio', category:'PERSONAL BRAND · WEB', description:'A scrapbook-style corner of the internet built from fuchsia, black, cream, and a joyful disregard for perfectly straight lines.', tags:['Web Design','Anti-design','Personal Brand'], images:['assets/antidesign-1.jpg'], placeholder:'NOT YOUR AVERAGE PORTFOLIO'},
-  matcha: {title:'Strawberry Matcha Template Kit', category:'SOCIAL MEDIA & DIGITAL PRODUCTS', description:'A sweet-and-green set of carousel posts and four-pic story layouts for creators, content makers and digital storefronts.', tags:['Instagram','TikTok','Digital Product'], images:['assets/tiktok-1.jpg','assets/tiktok-2.jpg','assets/tiktok-3.jpg'], placeholder:'STRAWBERRY + MATCHA CLUB'},
-  seminar: {title:'AI in e-Government University Seminar', category:'EDITORIAL · EVENT DESIGN', description:'A bilingual Greek and English program for an academic AI seminar, with event schedules, speaker lineup and digital promotional booklet.', tags:['Editorial','Event Design','Greek / English'], images:['assets/imerida-1.jpg','assets/imerida-2.jpg'], placeholder:'AI IN e-GOV', language:true},
-  recipes: {title:'Greek Christmas Recipes & Traditions', category:'ILLUSTRATED EDITORIAL BOOKLET', description:'A cozy illustrated 11-page guide to Greek Christmas recipes and cultural traditions. Flip through a few favorite spreads.', tags:['Illustration','Editorial','11 Pages'], images:['assets/recipes-1.jpg','assets/recipes-2.jpg'], placeholder:'ΧΡΙΣΤΟΥΓΕΝΝΑ AT THE TABLE'}
+  dancer:{title:'The Little Dancer',category:'2D CHARACTER ANIMATION',description:'A full-body character movement loop, bringing a tiny personality to life one frame at a time.',tags:['2D Motion','Character Design','Loop'],video:'assets/video1.mp4',placeholder:'THE LITTLE DANCER'},
+  blink:{title:'Blink Test',category:'MOTION GRAPHICS',description:'An articulated character study with joint movement and a blink that gives this little face a life of its own.',tags:['2D Motion','Animation','Character Study'],video:'assets/video2.mp4',placeholder:'BLINK TEST'},
+  aesthetic:{title:'The Aesthetic Cut',category:'WEB DESIGN & INTERACTIVE CONCEPT',description:'A mood-based movie and series discovery platform. Every screen is a doorway to curated Spotify playlists and Pinterest moodboards.',tags:['UI/UX','Curated Media','Interactive Web'],images:['assets/aesthetic-cut-1.jpg','assets/aesthetic-cut-2.jpg','assets/aesthetic-cut-3.jpg'],placeholder:'THE AESTHETIC CUT'},
+  antidesign:{title:'Personal Brand Anti-Design Portfolio',category:'PERSONAL BRAND · WEB',description:'A scrapbook-style corner of the internet built from fuchsia, black, cream, and a joyful disregard for perfectly straight lines.',tags:['Web Design','Anti-design','Personal Brand'],images:['assets/antidesign-1.jpg'],placeholder:'NOT YOUR AVERAGE PORTFOLIO'},
+  matcha:{title:'Strawberry Matcha Instagram & TikTok Template Kit',category:'SOCIAL MEDIA & DIGITAL PRODUCTS',description:'A sweet-and-green set of carousel posts and four-pic story layouts for creators, content makers and digital storefronts.',tags:['Instagram','TikTok','Digital Product'],images:['assets/tiktok-1.jpg','assets/tiktok-2.jpg','assets/tiktok-3.jpg'],placeholder:'STRAWBERRY + MATCHA CLUB'},
+  seminar:{title:'AI in e-Government University Seminar',category:'EDITORIAL · EVENT DESIGN',description:'A bilingual Greek and English program for an academic AI seminar, with event schedules, speaker lineup and digital promotional booklet.',tags:['Editorial','Event Design','Greek / English'],images:['assets/imerida-1.jpg','assets/imerida-2.jpg'],placeholder:'AI IN e-GOV',language:true},
+  recipes:{title:'Greek Christmas Recipes & Traditions Booklet',category:'ILLUSTRATED EDITORIAL BOOKLET',description:'A cozy illustrated 11-page guide to Greek Christmas recipes and cultural traditions. Flip through a few favorite spreads.',tags:['Illustration','Editorial','11 Pages'],images:['assets/recipes-1.jpg','assets/recipes-2.jpg'],placeholder:'ΧΡΙΣΤΟΥΓΕΝΝΑ AT THE TABLE'}
 };
+const folderData={motion:{title:'2D MOTION.exe',intro:'Tiny characters, big main-character energy.',projects:['dancer','blink']},web:{title:'WEB & UI.exe',intro:'Click around my little corners of the internet.',projects:['aesthetic','antidesign']},social:{title:'SOCIAL TEMPLATES.exe',intro:'Post something cute. Go viral. (Manifesting.)',projects:['matcha']},editorial:{title:'EDITORIAL.exe',intro:'Pages made for people who still love a good booklet.',projects:['seminar','recipes']}};
+const host=document.querySelector('#windowHost'), dock=document.querySelector('#windowDock'), template=document.querySelector('#appWindowTemplate'), detailTemplate=document.querySelector('#projectTemplate');
+let zIndex=10, openWindows=[];
 
-const modal = document.querySelector('#projectModal');
-const stage = document.querySelector('#galleryStage');
-const title = document.querySelector('#modalTitle');
-const category = document.querySelector('#modalCategory');
-const description = document.querySelector('#modalDescription');
-const tags = document.querySelector('#modalTags');
-const count = document.querySelector('#carouselCount');
-const fileName = document.querySelector('#modalFileName');
-const videoControls = document.querySelector('#videoControls');
-const languageToggle = document.querySelector('#languageToggle');
-let currentProject = null;
-let currentSlide = 0;
-let modalVideo = null;
-let languageIsGreek = false;
+function showToast(message){const toast=document.querySelector('#toast');toast.textContent=message;toast.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove('show'),1900)}
+function makeWindow(title,contentNode){const win=template.content.firstElementChild.cloneNode(true);win.style.zIndex=++zIndex;win.querySelector('.app-window-title').textContent=title;win.querySelector('.app-window-content').append(contentNode);host.append(win);openWindows.push(win);makeDraggable(win,win.querySelector('.drag-handle'));win.querySelector('.close-window').addEventListener('click',()=>{win.remove();openWindows=openWindows.filter(item=>item!==win);dock.querySelector(`[data-window-id="${win.dataset.id}"]`)?.remove()});win.dataset.id=`window-${Date.now()}-${Math.random().toString(16).slice(2)}`;win.querySelector('.minimize-window').addEventListener('click',()=>{win.classList.add('minimized');const restore=document.createElement('button');restore.className='dock-button';restore.dataset.windowId=win.dataset.id;restore.textContent=`↗ ${title.replace('.exe','')}`;restore.addEventListener('click',()=>{win.classList.remove('minimized');win.style.zIndex=++zIndex;restore.remove()});dock.append(restore)});win.addEventListener('pointerdown',()=>win.style.zIndex=++zIndex);return win}
+function openFolder(key){const folder=folderData[key];if(!folder)return;const content=document.createElement('div');content.className='folder-content';const intro=document.createElement('p');intro.className='folder-intro';intro.textContent=folder.intro;const list=document.createElement('div');list.className='folder-projects';folder.projects.forEach(projectKey=>{const data=projectData[projectKey],button=document.createElement('button');button.className='folder-project';button.type='button';const strong=document.createElement('strong');strong.textContent=`✿ ${data.title}`;const small=document.createElement('small');small.textContent=`${data.category}  ↗`;button.append(strong,small);button.addEventListener('click',()=>openProject(projectKey));list.append(button)});content.append(intro,list);makeWindow(folder.title,content)}
+document.querySelectorAll('[data-folder]').forEach(icon=>icon.addEventListener('click',()=>openFolder(icon.dataset.folder)));
 
-function renderSlide() {
-  if (!currentProject) return;
-  const item = currentProject.data;
-  stage.replaceChildren();
-  if (item.video) {
-    const video = document.createElement('video');
-    video.src = item.video;
-    video.autoplay = true;
-    video.loop = true;
-    video.muted = true;
-    video.playsInline = true;
-    video.controls = false;
-    video.className = 'modal-preview-video';
-    video.style.cssText = 'width:100%;height:100%;min-height:310px;object-fit:contain;background:#191719';
-    video.addEventListener('error', () => showPlaceholder(stage, item.placeholder, 'Add your video to ' + item.video));
-    stage.append(video);
-    modalVideo = video;
-    videoControls.hidden = false;
-  } else {
-    modalVideo = null;
-    videoControls.hidden = true;
-    const src = item.images[currentSlide];
-    const image = document.createElement('img');
-    image.src = src;
-    image.alt = `${item.title} preview ${currentSlide + 1}`;
-    image.addEventListener('load', () => image.classList.add('image-loaded'));
-    image.addEventListener('error', () => {
-      image.remove();
-      showPlaceholder(stage, item.placeholder, `Add ${src} to your assets folder`);
-    });
-    stage.append(image);
-    if (!item.language) showPlaceholder(stage, item.placeholder, `Preview ${String(currentSlide + 1).padStart(2, '0')}`);
-  }
-  count.textContent = `${String(currentSlide + 1).padStart(2, '0')} / ${String(item.images?.length || 1).padStart(2, '0')}`;
-  document.querySelector('#videoPlay').textContent = 'Ⅱ PAUSE';
-  document.querySelector('#videoSpeed').dataset.speed = '1';
-  document.querySelector('#videoSpeed').textContent = 'SPEED 1×';
-}
-function showPlaceholder(container, text, small) {
-  const placeholder = document.createElement('div');
-  placeholder.className = 'gallery-placeholder';
-  const heading = document.createElement('span'); heading.textContent = text;
-  const note = document.createElement('small'); note.textContent = small;
-  placeholder.append(heading, note);
-  container.replaceChildren(placeholder);
-}
-function openProject(key) {
-  const data = projectData[key];
-  if (!data) return;
-  currentProject = {key, data}; currentSlide = 0; languageIsGreek = false;
-  title.textContent = data.title;
-  category.textContent = data.category;
-  description.textContent = data.description;
-  fileName.textContent = `${key.toUpperCase()}.exe`;
-  tags.replaceChildren(...data.tags.map(tag => { const span = document.createElement('span'); span.textContent = tag; return span; }));
-  languageToggle.hidden = !data.language;
-  languageToggle.textContent = 'GR / EN';
-  renderSlide();
-  if (!modal.open) modal.showModal();
-}
-function stepSlide(amount) {
-  if (!currentProject?.data.images?.length) return;
-  const length = currentProject.data.images.length;
-  currentSlide = (currentSlide + amount + length) % length;
-  renderSlide();
-}
-document.querySelectorAll('.project-card').forEach(card => {
-  card.addEventListener('click', () => openProject(card.dataset.project));
-  card.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openProject(card.dataset.project); } });
-});
-document.querySelector('.modal-close').addEventListener('click', () => modal.close());
-modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
-modal.addEventListener('close', () => { if (modalVideo) modalVideo.pause(); });
-document.querySelector('.carousel-prev').addEventListener('click', () => stepSlide(-1));
-document.querySelector('.carousel-next').addEventListener('click', () => stepSlide(1));
-document.querySelector('.gallery-left').addEventListener('click', () => stepSlide(-1));
-document.querySelector('.gallery-right').addEventListener('click', () => stepSlide(1));
-document.querySelector('#videoPlay').addEventListener('click', event => {
-  if (!modalVideo) return;
-  if (modalVideo.paused) { modalVideo.play(); event.currentTarget.textContent = 'Ⅱ PAUSE'; }
-  else { modalVideo.pause(); event.currentTarget.textContent = '▶ PLAY'; }
-});
-document.querySelector('#videoSpeed').addEventListener('click', event => {
-  if (!modalVideo) return;
-  const next = event.currentTarget.dataset.speed === '1' ? '1.5' : '1';
-  modalVideo.playbackRate = Number(next);
-  event.currentTarget.dataset.speed = next;
-  event.currentTarget.textContent = `SPEED ${next}×`;
-});
-document.querySelector('#languageToggle').addEventListener('click', event => {
-  languageIsGreek = !languageIsGreek;
-  event.currentTarget.textContent = languageIsGreek ? 'EN / GR' : 'GR / EN';
-  description.textContent = languageIsGreek
-    ? 'Δίγλωσσο πρόγραμμα για ακαδημαϊκή ημερίδα με θέμα την τεχνητή νοημοσύνη, με ωρολόγιο πρόγραμμα, ομιλητές και ψηφιακό ενημερωτικό φυλλάδιο.'
-    : currentProject.data.description;
-});
-document.addEventListener('keydown', event => {
-  if (!modal.open) return;
-  if (event.key === 'ArrowRight') stepSlide(1);
-  if (event.key === 'ArrowLeft') stepSlide(-1);
-});
+let activeProject=null,slide=0,activeVideo=null;
+function makePlaceholder(stage,text,note){const box=document.createElement('div');box.className='flip-placeholder';const title=document.createElement('span');title.textContent=text;const small=document.createElement('small');small.textContent=note;box.append(title,small);stage.replaceChildren(box)}
+function renderProject(detail){const data=activeProject.data,stage=detail.querySelector('.flip-stage'),count=detail.querySelector('.page-count'),languageArea=detail.querySelector('.language-area'),actions=detail.querySelector('.project-actions');stage.replaceChildren();if(data.video){activeVideo=document.createElement('video');activeVideo.src=data.video;activeVideo.autoplay=true;activeVideo.loop=true;activeVideo.muted=true;activeVideo.playsInline=true;activeVideo.style.cssText='width:100%;height:100%;min-height:230px;object-fit:contain;background:#171020';activeVideo.addEventListener('error',()=>makePlaceholder(stage,data.placeholder,`Upload ${data.video} to assets/`));stage.append(activeVideo);actions.replaceChildren();const play=document.createElement('button');play.textContent='Ⅱ PAUSE';play.addEventListener('click',()=>{if(activeVideo.paused){activeVideo.play();play.textContent='Ⅱ PAUSE'}else{activeVideo.pause();play.textContent='▶ PLAY'}});const speed=document.createElement('button');speed.textContent='SPEED 1×';speed.addEventListener('click',()=>{activeVideo.playbackRate=activeVideo.playbackRate===1?1.5:1;speed.textContent=`SPEED ${activeVideo.playbackRate}×`});actions.append(play,speed);languageArea.replaceChildren()}else{activeVideo=null;const src=data.images[slide],img=document.createElement('img');img.src=src;img.alt=`${data.title} preview ${slide+1}`;img.addEventListener('error',()=>makePlaceholder(stage,data.placeholder,`Add ${src} to the assets folder`));stage.append(img);makePlaceholder(stage,data.placeholder,`PAGE ${String(slide+1).padStart(2,'0')} — add ${src}`);if(data.language){const toggle=document.createElement('button');toggle.textContent='GR / EN';toggle.addEventListener('click',()=>{const greek=toggle.dataset.lang!=='gr';toggle.dataset.lang=greek?'gr':'en';toggle.textContent=greek?'EN / GR':'GR / EN';detail.querySelector('.project-description').textContent=greek?'Δίγλωσσο πρόγραμμα για ακαδημαϊκή ημερίδα με θέμα την τεχνητή νοημοσύνη, με ωρολόγιο πρόγραμμα, ομιλητές και ψηφιακό ενημερωτικό φυλλάδιο.':data.description});languageArea.replaceChildren(toggle)}else languageArea.replaceChildren();actions.replaceChildren()}count.textContent=`${String(slide+1).padStart(2,'0')} / ${String(data.images?.length||1).padStart(2,'0')}`}
+function openProject(key){const data=projectData[key];if(!data)return;activeProject={key,data};slide=0;const detail=detailTemplate.content.firstElementChild.cloneNode(true);detail.querySelector('.project-category').textContent=data.category;detail.querySelector('.project-title').textContent=data.title;detail.querySelector('.project-description').textContent=data.description;const tags=detail.querySelector('.project-tags');data.tags.forEach(tag=>{const span=document.createElement('span');span.textContent=tag;tags.append(span)});detail.querySelector('.flip-prev').addEventListener('click',()=>{if(data.images){slide=(slide-1+data.images.length)%data.images.length;renderProject(detail)}});detail.querySelector('.flip-next').addEventListener('click',()=>{if(data.images){slide=(slide+1)%data.images.length;renderProject(detail)}});renderProject(detail);const win=makeWindow(`${key.toUpperCase()}.exe`,detail);win.classList.add('project-window')}
 
-// Project category tabs filter whole sections and keep keyboard state in sync.
-document.querySelectorAll('.folder-tab').forEach(tab => tab.addEventListener('click', () => {
-  const filter = tab.dataset.filter;
-  document.querySelectorAll('.folder-tab').forEach(button => { const active = button === tab; button.classList.toggle('active', active); button.setAttribute('aria-selected', String(active)); });
-  document.querySelectorAll('.project-group').forEach(group => group.classList.toggle('is-hidden', filter !== 'all' && group.dataset.category !== filter));
-}));
+// Pointer Events unify mouse, pen, and touch dragging. Save screen position to restore it exactly.
+const originals=new Map();document.querySelectorAll('[data-drag="true"],.floating-sticker,.desktop-spark,.polaroid,.scrapbook-note').forEach(el=>{el.classList.add('draggable');originals.set(el,{parent:el.parentElement,css:el.getAttribute('style'),left:el.style.left,top:el.style.top});makeDraggable(el,el)});
+function makeDraggable(element,handle){let dragging=false,offsetX=0,offsetY=0;handle.addEventListener('pointerdown',event=>{if(event.target.closest('button:not(.desktop-icon)')&&element!==handle)return;if(event.target.closest('.window-buttons')||event.target.closest('.arcade-buttons'))return;dragging=true;element.setPointerCapture?.(event.pointerId);const rect=element.getBoundingClientRect();offsetX=event.clientX-rect.left;offsetY=event.clientY-rect.top;element.style.position='fixed';element.style.left=`${rect.left}px`;element.style.top=`${rect.top}px`;element.style.right='auto';element.style.bottom='auto';element.style.width=`${rect.width}px`;element.style.zIndex=++zIndex;element.classList.add('dragging','pickup');setTimeout(()=>element.classList.remove('pickup'),200);event.preventDefault()});handle.addEventListener('pointermove',event=>{if(!dragging)return;const x=Math.max(0,Math.min(innerWidth-element.offsetWidth,event.clientX-offsetX)),y=Math.max(0,Math.min(innerHeight-element.offsetHeight,event.clientY-offsetY));element.style.left=`${x}px`;element.style.top=`${y}px`});const release=()=>{if(!dragging)return;dragging=false;element.classList.remove('dragging');element.animate([{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:220,easing:'ease-out'})};handle.addEventListener('pointerup',release);handle.addEventListener('pointercancel',release)}
+document.querySelectorAll('.app-window').forEach(win=>makeDraggable(win,win.querySelector('.drag-handle')));
+document.querySelectorAll('.minimize-inline').forEach(button=>button.addEventListener('click',()=>{const win=button.closest('.retro-window');win.hidden=true;showToast('Window minimized — folder it later!')}));document.querySelectorAll('.close-inline').forEach(button=>button.addEventListener('click',()=>{const win=button.closest('.retro-window');win.hidden=true;showToast('See you later, player one!')}));
+document.querySelector('#tidyButton').addEventListener('click',()=>{for(const [el,initial] of originals){if(!el.isConnected)continue;el.classList.remove('dragging');if(initial.css===null)el.removeAttribute('style');else el.setAttribute('style',initial.css)}showToast('✿ MESS RESET! DESKTOP TIDIED ✿')});
 
-// Sticker pointer dragging works for mouse, pen and touch. Dragging starts only on the stickers.
-document.querySelectorAll('.drag-sticker').forEach(sticker => {
-  let dragging = false, offsetX = 0, offsetY = 0;
-  sticker.addEventListener('pointerdown', event => {
-    dragging = true;
-    const rect = sticker.getBoundingClientRect();
-    offsetX = event.clientX - rect.left; offsetY = event.clientY - rect.top;
-    sticker.setPointerCapture(event.pointerId);
-    sticker.style.position = 'fixed'; sticker.style.left = `${rect.left}px`; sticker.style.top = `${rect.top}px`; sticker.style.right = 'auto'; sticker.style.bottom = 'auto';
-    sticker.style.zIndex = '40'; sticker.style.cursor = 'grabbing';
-  });
-  sticker.addEventListener('pointermove', event => {
-    if (!dragging) return;
-    const x = Math.max(0, Math.min(window.innerWidth - sticker.offsetWidth, event.clientX - offsetX));
-    const y = Math.max(0, Math.min(window.innerHeight - sticker.offsetHeight, event.clientY - offsetY));
-    sticker.style.left = `${x}px`; sticker.style.top = `${y}px`;
-  });
-  const release = () => { dragging = false; sticker.style.cursor = 'grab'; };
-  sticker.addEventListener('pointerup', release); sticker.addEventListener('pointercancel', release);
-});
+// Dance controls affect both character videos and the player overlay.
+let dancing=false;document.querySelector('#danceButton').addEventListener('click',event=>{dancing=!dancing;document.querySelector('#playerScreen').classList.toggle('dancing',dancing);document.querySelectorAll('.character-slot video').forEach(video=>video.playbackRate=dancing?1.5:1);event.currentTarget.textContent=dancing?'♫ DANCE: ON 1.5×':'♫ DANCE / SPEED UP'});
+const quotes=['As if! I mean... iconic. ♡','That outfit? Ten out of ten, bestie.','You are the moment. The whole moment.','BRB, adding this to my favorites.','Major main-character energy ✨','On Wednesdays we make cool stuff!','The vibes are immaculate.'];document.querySelector('#vibeButton').addEventListener('click',()=>{const bubble=document.querySelector('#characterSpeech');bubble.textContent=quotes[Math.floor(Math.random()*quotes.length)];bubble.classList.add('show');clearTimeout(bubble.timer);bubble.timer=setTimeout(()=>bubble.classList.remove('show'),2600)});
+let stickerCount=0;const stickers=['✦','♡','✿','★','☻','🦋','CD'];document.querySelector('#bombButton').addEventListener('click',()=>{const sticker=document.createElement('button');sticker.type='button';sticker.className='floating-sticker sticker-bomb draggable';sticker.dataset.drag='true';sticker.setAttribute('aria-label','New draggable sticker');sticker.textContent=stickers[stickerCount++%stickers.length];sticker.style.left=`${20+Math.random()*65}%`;sticker.style.top=`${20+Math.random()*60}%`;sticker.style.color=['#f08','#00a6c4','#b100ff','#e1b900'][stickerCount%4];document.querySelector('.playground').append(sticker);originals.set(sticker,{parent:sticker.parentElement,css:sticker.getAttribute('style')});makeDraggable(sticker,sticker);showToast('✦ STICKER DEPLOYED! DRAG IT AROUND!')});
 
-// Character cards make a little hello when clicked or hovered.
-document.querySelectorAll('.character-card').forEach(card => {
-  const say = () => { card.classList.add('show-speech','is-bouncing'); card.querySelector('.speech-bubble').textContent = card.dataset.speech; window.setTimeout(() => card.classList.remove('is-bouncing'), 600); window.setTimeout(() => card.classList.remove('show-speech'), 2400); };
-  card.addEventListener('click', say); card.addEventListener('mouseenter', say);
-});
+// Eight-ball fortune teller.
+const fortunes=['YES! OBVIOUSLY, BESTIE.','THE STARS SAY: ABSOLUTELY ✨','ASK AGAIN AFTER A SNACK.','100% ICONIC. GO FOR IT!','OUTLOOK: VERY PINK ♡','MY SOURCES SAY: YOU GOT THIS!','NOT TODAY, BUT SOON...','IT IS YOUR DESTINY (DUH).'];function shakeBall(){const ball=document.querySelector('#eightBall');ball.classList.remove('shaking');void ball.offsetWidth;ball.classList.add('shaking');document.querySelector('#fortune').textContent='CONSULTING THE COSMOS...';setTimeout(()=>document.querySelector('#fortune').textContent=fortunes[Math.floor(Math.random()*fortunes.length)],550)}document.querySelector('#askBall').addEventListener('click',shakeBall);document.querySelector('#eightBall').addEventListener('click',shakeBall);
 
-// Hide broken/missing local video sources and use the built-in designed fallback.
-document.querySelectorAll('video').forEach(video => video.addEventListener('error', () => video.setAttribute('data-failed','true')));
-// Gallery image placeholders are shown if an image hasn't been uploaded yet; loaded thumbnails reveal the real art.
-document.querySelectorAll('.img-visual img').forEach(image => {
-  image.addEventListener('load', () => image.classList.add('image-loaded'));
-  image.addEventListener('error', () => image.classList.remove('image-loaded'));
-});
+// Mini CD player: gentle notes generated locally with Web Audio (no audio files or network).
+const tracks=['Starlight on Dial-up','Pink Plastic Dreams','My Best Friend’s Mixtape','After School at 4:03'];let trackIndex=0,context=null,playing=false,timer=null,noteIndex=0;const melodies=[[523,659,784,659],[392,494,587,494],[440,554,659,880],[587,698,784,698]];function playChime(){if(!playing)return;try{context=context||new(window.AudioContext||window.webkitAudioContext)();if(context.state==='suspended')context.resume();const osc=context.createOscillator(),gain=context.createGain();osc.type='sine';osc.frequency.value=melodies[trackIndex][noteIndex++%4];gain.gain.setValueAtTime(.0001,context.currentTime);gain.gain.exponentialRampToValueAtTime(.08,context.currentTime+.02);gain.gain.exponentialRampToValueAtTime(.0001,context.currentTime+.38);osc.connect(gain);gain.connect(context.destination);osc.start();osc.stop(context.currentTime+.4)}catch(error){console.info('Web Audio is unavailable in this browser.')}}function startMusic(){playing=true;document.querySelector('.equalizer').classList.add('playing');clearInterval(timer);playChime();timer=setInterval(playChime,440)}function stopMusic(){playing=false;clearInterval(timer);document.querySelector('.equalizer').classList.remove('playing')}document.querySelector('#musicPlay').addEventListener('click',startMusic);document.querySelector('#musicPause').addEventListener('click',stopMusic);document.querySelector('#musicNext').addEventListener('click',()=>{trackIndex=(trackIndex+1)%tracks.length;noteIndex=0;document.querySelector('#trackTitle').textContent=tracks[trackIndex];if(playing)startMusic()});
 
-// Vibe toggle remembers the visitor's choice for this browser.
-const vibeSwitch = document.querySelector('#vibeSwitch');
-if (localStorage.getItem('stella-vibe') === 'cyber') { document.body.classList.add('cyber-mode'); vibeSwitch.setAttribute('aria-pressed','true'); vibeSwitch.querySelector('.switch-label').textContent = 'VIBE: CYBER'; }
-vibeSwitch.addEventListener('click', () => {
-  const cyber = document.body.classList.toggle('cyber-mode');
-  vibeSwitch.setAttribute('aria-pressed', String(cyber));
-  vibeSwitch.querySelector('.switch-label').textContent = cyber ? 'VIBE: CYBER' : 'VIBE: PINK';
-  localStorage.setItem('stella-vibe', cyber ? 'cyber' : 'pink');
-});
-
-// Obsession tabs update the bento widget without a page reload.
-const obsessions = {
-  movies: ['🎬','COMFORT CINEMA','Offbeat coming-of-age, dreamy sets & a little plot twist.'],
-  music: ['🎧','ON REPEAT','Shimmery pop, nostalgic synths & songs for the bus-window stare.'],
-  visuals: ['🪩','EYE CANDY','Chrome type, flash photos, imperfect grids & happy accidents.']
-};
-document.querySelectorAll('.obsession-tab').forEach(tab => tab.addEventListener('click', () => {
-  document.querySelectorAll('.obsession-tab').forEach(button => { const active = button === tab; button.classList.toggle('active',active); button.setAttribute('aria-selected',String(active)); });
-  const [emoji, heading, text] = obsessions[tab.dataset.obsession];
-  document.querySelector('.obsession-emoji').textContent = emoji;
-  document.querySelector('.obsession-content strong').textContent = heading;
-  document.querySelector('.obsession-content p').textContent = text;
-}));
-
-// Clipboard API with a fallback for older browsers and a brief toast.
-const toast = document.querySelector('#toast');
-document.querySelector('#copyEmail').addEventListener('click', async event => {
-  const email = event.currentTarget.dataset.email;
-  try { await navigator.clipboard.writeText(email); }
-  catch { const input = document.createElement('textarea'); input.value = email; input.style.position = 'fixed'; input.style.opacity = '0'; document.body.append(input); input.select(); document.execCommand('copy'); input.remove(); }
-  toast.textContent = '✳ COPIED TO CLIPBOARD!'; toast.classList.add('show');
-  window.setTimeout(() => toast.classList.remove('show'), 2200);
-});
+// Retro palette swap and old-school clock.
+document.querySelector('#themeButton').addEventListener('click',()=>{document.body.classList.toggle('theme-cyan');showToast(document.body.classList.contains('theme-cyan')?'CYBER CYAN ACTIVATED!':'HOT PINK IS BACK!')});function updateClock(){const date=new Date(),hours=date.getHours()%12||12,minutes=String(date.getMinutes()).padStart(2,'0');document.querySelector('#clock').textContent=`${hours}:${minutes} ${date.getHours()>=12?'PM':'AM'}`}updateClock();setInterval(updateClock,30000);
+// Broken videos keep their designed placeholder visible.
+document.querySelectorAll('video').forEach(video=>video.addEventListener('error',()=>video.setAttribute('data-failed','true')));
+// Escape closes the most recently opened pop-up, just like an old desktop window.
+document.addEventListener('keydown',event=>{if(event.key==='Escape'){const last=openWindows.at(-1);if(last){last.querySelector('.close-window').click()}}});
