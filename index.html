@@ -3,120 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ff69b4">
-  <meta name="description" content="Stella's Y2K creative portfolio — enter the cyber world, explore projects and play awhile.">
-  <title>★ Stella's Cyber World ★</title>
+  <meta name="theme-color" content="#ff77bc">
+  <meta name="description" content="Stella's pink pixel world: a nostalgic Y2K creative portfolio and dress-up playground.">
+  <title>♡ Stella World — untitled - Paint</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Press+Start+2P&family=Rubik+Bubbles&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <div class="wallpaper" aria-hidden="true"></div>
-  <main class="portal" id="portal">
-    <header class="portal-header">
-      <div class="header-brand"><span class="tiny-star">★</span><div><h1>STELLA'S CYBER WORLD</h1><p>♡ best viewed with a little imagination ♡</p></div><span class="new-badge blink">NEW!</span></div>
-      <div class="visitor-counter" aria-label="Visitor counter">VISITORS<br><strong>001,337</strong></div>
+  <main class="desktop" id="desktop">
+    <header class="top-window win98">
+      <div class="titlebar"><span class="title-icon">✿</span><strong>stella_world.exe — pink desktop</strong><span class="window-buttons"><button type="button" aria-label="Minimize">_</button><button type="button" aria-label="Maximize">□</button><button type="button" aria-label="Close">×</button></span></div>
+      <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Image</span><span>Help</span><span class="visitor-count">VISITORS: 001,337</span></div>
     </header>
-    <div class="ticker"><span>★ WELCOME TO STELLA'S CYBER WORLD ★ CURRENT MOOD: OBSESSED WITH MOVIES & 2D ANIMATION ★ YOU LOOK SOOOO CUTE TODAY ★ CLICK A FOLDER AND STAY AWHILE ★</span></div>
-    <nav class="portal-nav" aria-label="Portal shortcuts">
-      <a href="#home">HOME</a><a href="#folders">PROJECT FOLDERS</a><a href="#character">DRESS-UP LAB</a><a href="#quiz">VIBE QUIZ</a><a href="#guestbook">SAY HI!</a>
-      <button id="themeButton" type="button" title="Switch the portal color">☼ THEME</button>
-    </nav>
-    <section class="welcome-strip" id="home"><span class="construction blink">UNDER CONSTRUCTION</span><span>✿ HEY BESTIE! YOU HAVE ENTERED THE OFFICIAL STELLA FAN ZONE ✿</span><span class="mood-label">MOOD: <b>♡ OBSESSED ♡</b></span></section>
+    <div class="ticker"><span>★ WELCOME TO STELLA'S PINK PIXEL WORLD ★ PICK A LOOK, OPEN A FOLDER, MAKE A MASTERPIECE ★ YOU ARE SOOOO IN THE RIGHT PLACE ★</span></div>
 
-    <div class="desktop" id="desktop">
-      <aside class="sidebar left-sidebar">
-        <section class="retro-box profile-box draggable" data-drag="true">
-          <div class="box-title">★ MY PROFILE ★</div>
-          <div class="profile-pic" aria-label="Profile avatar placeholder">S<span>♡</span></div>
-          <p class="profile-name">STELLA ★</p><p class="profile-copy">creative girl<br>movie dreamer<br>internet person</p>
-          <div class="online-now"><i></i> ONLINE NOW!</div>
-          <div class="mini-badges"><span>☆ 2D MOTION</span><span>♡ WEB GIRL</span><span>✿ PIXEL HEART</span></div>
-        </section>
-        <section class="retro-box quiz-box" id="quiz">
-          <div class="box-title">✧ MAGIC VIBE 8-BALL ✧</div>
-          <p class="box-hint">Ask the universe if your next idea is iconic...</p>
-          <button class="eight-ball" id="eightBall" type="button" aria-label="Shake the magic eight ball"><span>8</span></button>
-          <button class="jelly-button ask-button" id="askBall" type="button">SHAKE IT!</button>
-          <p class="fortune" id="fortune" aria-live="polite">YOUR FORTUNE AWAITS...</p>
-        </section>
-        <section class="retro-box friends-box draggable" data-drag="true">
-          <div class="box-title">♡ TOP FRIENDS ♡</div>
-          <div class="friend-list"><span>1. THE INTERNET</span><span>2. MOVIE NIGHTS</span><span>3. MY IMAGINATION</span></div>
-          <div class="pixel-heart">♥ ♥ ♥ ♥ ♥</div>
-        </section>
+    <section class="desktop-stage" aria-label="Pink desktop playground">
+      <div class="desktop-welcome"><span class="blink">NEW!</span> HI BESTIE! WELCOME TO MY LITTLE INTERNET <span>♡</span></div>
+      <aside class="phone-shell" aria-label="Pink flip phone navigation">
+        <div class="phone-antenna"></div><div class="phone-hinge"></div>
+        <div class="phone-top"><span>STELLA MOBILE</span><i>● ●</i></div>
+        <div class="phone-screen"><div class="phone-screen-top">MY WORLD <span>▰</span></div><p class="phone-mood">MOOD: CREATIVE ✨</p><p class="phone-song">♫ 2000s pop & cinema soundtracks</p><p class="phone-hint">PRESS A KEY TO OPEN</p><div id="phoneMessage" aria-live="polite">♡ ready when you are ♡</div></div>
+        <div class="phone-hinge lower-hinge"></div>
+        <div class="phone-keypad" aria-label="Quick navigation keypad">
+          <button data-phone="motion">1<small>MOTION</small></button><button data-phone="web">2<small>WEB & UI</small></button>
+          <button data-phone="social">3<small>SOCIAL</small></button><button data-phone="editorial">4<small>PRINT</small></button>
+          <button data-phone="about">5<small>ABOUT</small></button><button data-phone="contact">6<small>CONTACT</small></button>
+        </div><div class="phone-nav">◀ <span>OK</span> ▶</div>
       </aside>
 
-      <section class="playground" aria-label="Interactive desktop">
-        <div class="desktop-icons" id="folders">
-          <button class="desktop-icon folder-icon draggable" data-drag="true" data-folder="motion" type="button"><span class="folder-art">📁<i>✦</i></span><b>2D MOTION</b></button>
-          <button class="desktop-icon folder-icon draggable" data-drag="true" data-folder="web" type="button"><span class="folder-art">📁<i>♡</i></span><b>WEB & UI</b></button>
-          <button class="desktop-icon folder-icon draggable" data-drag="true" data-folder="social" type="button"><span class="folder-art">📁<i>✿</i></span><b>SOCIAL TEMPLATES</b></button>
-          <button class="desktop-icon folder-icon draggable" data-drag="true" data-folder="editorial" type="button"><span class="folder-art">📁<i>★</i></span><b>EDITORIAL</b></button>
-        </div>
-        <div class="character-window retro-window" id="character">
-          <div class="window-titlebar drag-handle"><span>★ STELLA'S DRESS-UP / FLASH PLAYER ★</span><span class="window-buttons"><button type="button" aria-label="Minimize character window" class="minimize-inline">_</button><button type="button" aria-label="Close character window" class="close-inline">×</button></span></div>
-          <div class="character-content">
-            <div class="player-screen" id="playerScreen">
-              <div class="screen-stats"><span>STELLA.EXE</span><span>♥ ♥ ♥</span></div>
-              <div class="character-videos">
-                <div class="character-slot"><video src="assets/video1.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Full-body character movement loop"></video><span class="video-placeholder">✿<small>ADD video1.mp4</small></span><b>PLAYER 1</b></div>
-                <div class="character-slot"><video src="assets/video2.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Articulated joint and eye-blink animation loop"></video><span class="video-placeholder">☺<small>ADD video2.mp4</small></span><b>PLAYER 2</b></div>
-              </div>
-              <div class="speech" id="characterSpeech" aria-live="polite">✧ CLICK A BUTTON, BESTIE! ✧</div>
-              <div class="disco-overlay" aria-hidden="true"></div>
-            </div>
-            <div class="arcade-buttons"><button class="jelly-button" id="danceButton" type="button">♫ DANCE / SPEED UP</button><button class="jelly-button cyan" id="vibeButton" type="button">♡ VIBE CHECK</button><button class="jelly-button lime" id="bombButton" type="button">✦ STICKER BOMB</button></div>
+      <section class="paint-window win98 dressup-window" id="dressup">
+        <div class="titlebar drag-handle"><span class="title-icon">♡</span><strong>untitled - Paint / STELLA DRESS-UP</strong><span class="window-buttons"><button type="button" class="minimize-dress" aria-label="Minimize dress-up">_</button><button type="button" aria-label="Maximize">□</button><button type="button" class="close-dress" aria-label="Close dress-up">×</button></span></div>
+        <div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Image</span><span>Colors</span><span>Help</span></div>
+        <div class="paint-body">
+          <aside class="wardrobe"><div class="tool-heading">WARDROBE<br>& ACCESSORIES</div><p>click to try it on!</p><div class="accessory-list">
+            <button type="button" data-accessory="🕶️">🕶️ <small>shades</small></button><button type="button" data-accessory="🎀">🎀 <small>bow</small></button><button type="button" data-accessory="🎧">🎧 <small>headphones</small></button><button type="button" data-accessory="👑">👑 <small>tiara</small></button><button type="button" data-accessory="👜">👜 <small>purse</small></button><button type="button" data-accessory="✨">✨ <small>sparkle aura</small></button><button type="button" data-accessory="💬">💬 <small>speech bubble</small></button>
+          </div><span class="wardrobe-tip">♡ make it yours ♡</span></aside>
+          <div class="stage-column"><div class="tv-shell"><span class="tv-antenna antenna-one"></span><span class="tv-antenna antenna-two"></span><div class="tv-top">MYSCENE TV <span>CH. 01</span></div><div class="tv-screen" id="tvScreen"><video id="characterVideo" src="assets/video1.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Stella character animation"></video><div class="video-loading">♡<small>loading cutie.mov...</small></div><div id="wearLayer" class="wear-layer" aria-live="polite"></div><div class="tv-play-label">LIVE FROM STELLA'S WORLD</div></div><div class="tv-controls"><i></i><i></i><i></i><span>VOL ▰▰▰</span></div></div>
+            <div class="round-controls"><button id="characterSwitch" type="button" aria-label="Switch character">◀ ▶<small>SWITCH</small></button><button id="poseButton" type="button" aria-pressed="false">♫<small>POSE / DANCE</small></button><button id="sparkleButton" type="button" aria-pressed="false">✧<small>SPARKLE</small></button><button id="clearWear" type="button">×<small>CLEAR LOOK</small></button></div>
+            <div class="character-caption"><span>✿ STELLA'S DRESS-UP STUDIO ✿</span><span>PLAYER 1 / 2</span></div>
           </div>
         </div>
-        <div class="scrapbook-note draggable" data-drag="true"><span class="note-pin">✦</span><b>HEY YOU!</b><br>You're looking<br>like a movie star <span>♡</span></div>
-        <button class="floating-sticker sticker-butterfly draggable" data-drag="true" type="button" aria-label="Draggable butterfly">🦋</button>
-        <button class="floating-sticker sticker-star draggable" data-drag="true" type="button" aria-label="Draggable star">✩</button>
-        <div class="polaroid draggable" data-drag="true"><div class="polaroid-picture">♡<small>best day ever</small></div><b>STELLA'S SCRAPBOOK</b></div>
-        <div class="portal-note"><span class="blink">★ HOT! ★</span> Click the folders to open my work!</div>
+        <div class="statusbar"><span>READY — CLICK ACCESSORIES TO STYLE YOUR LOOK</span><span>♡ 100% CUTE</span></div>
       </section>
 
-      <aside class="sidebar right-sidebar">
-        <section class="retro-box music-box draggable" data-drag="true" id="musicPlayer">
-          <div class="box-title">♫ MINI CD PLAYER ♫</div>
-          <div class="player-display"><span class="track-disc">◉</span><div><small>NOW PLAYING</small><p id="trackTitle">Starlight on Dial-up</p></div></div>
-          <div class="music-controls"><button id="musicPlay" type="button" aria-label="Play">▶</button><button id="musicPause" type="button" aria-label="Pause">Ⅱ</button><button id="musicNext" type="button" aria-label="Next track">»</button></div>
-          <div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <p class="box-hint">tiny web beeps • no downloads</p>
-        </section>
-        <section class="retro-box guest-box" id="guestbook">
-          <div class="box-title">♡ GUESTBOOK ♡</div><p>Leave a little love on your way out!</p>
-          <a class="jelly-button guest-link" href="mailto:hello@stella.design?subject=Hello%20Stella">SIGN MY GUESTBOOK</a>
-          <p class="guest-sign">last visitor: <b>YOU!!</b></p>
-        </section>
-        <section class="retro-box web-ring draggable" data-drag="true"><div class="box-title">✿ STELLA'S WEB RING ✿</div><p>Best viewed in 2005<br>on your family computer</p><span class="ring-buttons">◀ PREV &nbsp; RANDOM &nbsp; NEXT ▶</span></section>
-      </aside>
-
-      <button class="tidy-button jelly-button" id="tidyButton" type="button">⌂ RESET MESS / TIDY UP</button>
-      <div class="desktop-spark spark-one draggable" data-drag="true">✦</div><div class="desktop-spark spark-two draggable" data-drag="true">✧</div>
-    </div>
-    <footer class="taskbar"><div class="task-start">★ START</div><div class="taskbar-message">♡ YOU'RE VISITOR 001,337 — PLEASE DON'T FORGET TO SIGN THE GUESTBOOK ♡</div><div class="task-clock" id="clock">3:33 PM</div></footer>
-    <div class="site-footer"><span>© 2005–FOREVER STELLA'S CYBER WORLD</span><span>MADE WITH ♥, PIXELS & TOO MANY TABS</span><a href="mailto:hello@stella.design">EMAIL STELLA ✉</a></div>
-  </main>
-
-  <div class="window-dock" id="windowDock" aria-label="Minimized windows"></div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="window-host" id="windowHost"></div>
-  <template id="appWindowTemplate">
-    <section class="app-window retro-window" role="dialog" aria-modal="false">
-      <div class="window-titlebar drag-handle"><span class="app-window-title">FOLDER.exe</span><div class="window-buttons"><button type="button" class="minimize-window" aria-label="Minimize window">_</button><button type="button" class="close-window" aria-label="Close window">×</button></div></div>
-      <div class="app-window-content"></div>
+      <div class="desktop-folders" aria-label="Project folders">
+        <button class="folder-shortcut" data-folder="motion" type="button"><span>📁</span>2D MOTION</button><button class="folder-shortcut" data-folder="web" type="button"><span>📁</span>WEB & UI</button><button class="folder-shortcut" data-folder="social" type="button"><span>📁</span>SOCIAL KITS</button><button class="folder-shortcut" data-folder="editorial" type="button"><span>📁</span>EDITORIAL</button>
+      </div>
+      <div class="polaroid draggable" data-draggable><span>✿</span><b>STELLA'S SCRAPBOOK</b><small>my world, my rules ♡</small></div>
+      <button class="sticker draggable" data-draggable style="--x:7%;--y:79%" type="button" aria-label="Draggable pink bow">🎀</button>
+      <button class="sticker draggable" data-draggable style="--x:86%;--y:26%" type="button" aria-label="Draggable butterfly">🦋</button>
+      <button class="sticker draggable" data-draggable style="--x:88%;--y:74%" type="button" aria-label="Draggable pixel heart">💿</button>
+      <span class="sparkle sticker draggable" data-draggable style="--x:26%;--y:18%">✦</span>
+      <div class="desktop-doodle"><div class="doodle-title">UNTITLED - PAINT <span>♡</span></div><p>draw a tiny doodle!</p><canvas id="doodleCanvas" width="192" height="104" aria-label="Interactive doodle pad"></canvas><div class="paint-tools"><button data-color="#ff1493" aria-label="Pink paint"></button><button data-color="#111111" aria-label="Black paint"></button><button data-color="#64dfff" aria-label="Cyan paint"></button><button data-color="#a5dc27" aria-label="Lime paint"></button><button id="clearCanvas" type="button">CLEAR</button></div></div>
+      <button class="tidy-button" id="tidyButton" type="button">♡ TIDY DESKTOP</button>
     </section>
-  </template>
-  <template id="projectTemplate">
-    <article class="project-detail">
-      <div class="detail-heading"><span class="project-category"></span><h2 class="project-title"></h2><p class="project-description"></p><div class="project-tags"></div></div>
-      <div class="flipbook"><button class="flip-prev" type="button" aria-label="Previous page">◀</button><div class="flip-stage"></div><button class="flip-next" type="button" aria-label="Next page">▶</button></div>
-      <div class="flip-status">PAGE <span class="page-count">01 / 01</span> <span class="language-area"></span></div>
-      <div class="project-actions"></div>
-    </article>
-  </template>
+
+    <footer class="taskbar"><button class="start-button" type="button">♡ START</button><div class="task-tabs" id="taskTabs"><span>♡ stella_world.exe</span></div><span class="taskbar-note">BEST VIEWED WITH LIP GLOSS</span><span class="clock" id="clock">3:33 PM</span><button class="reset-button" id="resetDesktop" type="button">RESET DESKTOP</button></footer>
+    <div class="footer-note" id="contact"><span>© 2005–FOREVER · STELLA'S PINK PIXEL WORLD</span><a href="mailto:hello@stella.design">EMAIL ME ♡</a><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a></div>
+  </main>
+  <div class="window-host" id="windowHost"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <template id="windowTemplate"><section class="project-window win98" role="dialog" aria-modal="false"><div class="titlebar drag-handle"><span class="title-icon">✿</span><strong class="window-title">project.exe</strong><span class="window-buttons"><button class="minimize-window" type="button" aria-label="Minimize window">_</button><button type="button" aria-label="Maximize">□</button><button class="close-window" type="button" aria-label="Close window">×</button></span></div><div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Image</span><span>Help</span></div><div class="window-content"></div><div class="statusbar"><span>FILE OPEN — HAVE A LOOK AROUND</span><span>♡ STELLA.EXE</span></div></section></template>
+  <template id="folderTemplate"><div class="folder-content"><p class="folder-description"></p><div class="project-list"></div></div></template>
+  <template id="detailTemplate"><article class="project-detail"><div class="project-copy"><span class="project-category"></span><h2 class="project-title"></h2><p class="project-description"></p><div class="project-tags"></div></div><div class="project-gallery"><button class="prev-image" type="button">◀ PREV</button><div class="project-preview"></div><button class="next-image" type="button">NEXT ▶</button></div><div class="image-count">PAGE <span></span></div><div class="project-video-controls"></div></article></template>
 </body>
 </html>
